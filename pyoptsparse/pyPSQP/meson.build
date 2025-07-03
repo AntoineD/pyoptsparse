@@ -14,19 +14,20 @@ py3_target.extension_module('psqp',
                 'source/psqp_wrap.f90',
                 psqp_source,
                 fortranobject_c,
-                include_directories: [inc_np, inc_f2py],
-                dependencies : py3_dep,
+                dependencies: numpy,
+                include_directories: inc_f2py,
                 subdir: 'pyoptsparse/pyPSQP',
-                install : false)
+                install: true,
+                )
 
-#python_sources = [
-#    '__init__.py',
-#    'pyPSQP.py',
-#    'LICENSE'
-#]
-#
-#py3_target.install_sources(
-#  python_sources,
-#  pure: false,
-#  subdir: 'pyoptsparse/pyPSQP'
-#)
+python_sources = [
+   '__init__.py',
+   'pyPSQP.py',
+   'LICENSE'
+]
+
+py3_target.install_sources(
+   python_sources,
+   pure: false,
+   subdir: 'pyoptsparse/pyPSQP'
+)

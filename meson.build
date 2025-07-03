@@ -6,7 +6,7 @@ project(
 # unnecessary metadata commented out until Meson supports PEP517 and installation with pip
 #  version: 'x.x.x',
 #  license: 'GPL-3',
-  meson_version: '>= 0.60',
+  meson_version: '>= 0.63',
   default_options: [
     'buildtype=debugoptimized',
     'c_std=c99',
@@ -40,6 +40,7 @@ if get_option('python_target') != ''
 else
     py3_target = py3_command
 endif
-py3_dep = py3_target.dependency()
+
+numpy = dependency('numpy')
 
 subdir('pyoptsparse')

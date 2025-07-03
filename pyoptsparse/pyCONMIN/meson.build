@@ -20,22 +20,22 @@ py3_target.extension_module('conmin',
                     'source/cnmn09.f',
                     'source/conmin.f',
                     'source/closeunit.f',
-                conmin_source,
-                fortranobject_c,
-                include_directories: [inc_np, inc_f2py],
-                dependencies : py3_dep,
-                subdir: 'pyoptsparse/pyCONMIN',
-                install : false,
-                build_rpath: '')
+                    conmin_source,
+                    fortranobject_c,
+                    dependencies: numpy,
+                    include_directories: inc_f2py,
+                    subdir: 'pyoptsparse/pyCONMIN',
+                    install : true,
+                    build_rpath: '')
 
-#python_sources = [
-#    '__init__.py',
-#    'pyCONMIN.py',
-#    'LICENSE'
-#]
-#
-#py3_target.install_sources(
-#  python_sources,
-#  pure: false,
-#  subdir: 'pyoptsparse/pyCONMIN'
-#)
+python_sources = [
+   '__init__.py',
+   'pyCONMIN.py',
+   'LICENSE'
+]
+
+py3_target.install_sources(
+ python_sources,
+ pure: false,
+ subdir: 'pyoptsparse/pyCONMIN'
+)

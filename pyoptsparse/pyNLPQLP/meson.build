@@ -21,21 +21,22 @@ if HAS_NLPQLP
     'source/QL.F',
     nlpqlp_source,
     fortranobject_c,
-    include_directories: [inc_np, inc_f2py],
-    dependencies : py3_dep,
+    dependencies: numpy,
+    include_directories: inc_f2py,
     subdir: 'pyoptsparse/pyNLPQLP',
-    install : false
+    install: true,
   )
 endif
 
-#python_sources = [
-#    '__init__.py',
-#    'pyNLPQLP.py',
-#    'LICENSE'
-#]
-#
-#py3_target.install_sources(
-#  python_sources,
-#  pure: false,
-#  subdir: 'pyoptsparse/pyNLPQLP'
-#)
+python_sources = [
+  '__init__.py',
+  'pyNLPQLP.py',
+  'LICENSE'
+]
+
+py3_target.install_sources(
+  python_sources,
+  pure: false,
+  subdir: 'pyoptsparse/pyNLPQLP'
+)
+

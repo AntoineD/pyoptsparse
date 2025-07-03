@@ -1,3 +1,49 @@
+[project]
+name="pyoptsparse"
+description="Python package for formulating and solving nonlinear constrained optimization problems"
+readme = "README.md"
+license = "LGPL-3.0"
+license-files = ["LICENSE"]
+keywords = ["optimization"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Software Development",
+    "Topic :: Education",
+    "Programming Language :: Python :: 3",
+]
+version = "2.13.1"
+requires-python = ">=3.9"
+dependencies = [
+    "packaging",
+    "sqlitedict>=1.6",
+    "numpy>=1.21",
+    "scipy>=1.7",
+    "mdolab-baseclasses>=1.3.1",
+]
+[project.optional-dependencies]
+optview = [
+    "dash",
+    "plotly",
+    "matplotlib",
+]
+docs = ["sphinx_mdolab_theme>=1.2"]
+testing = [
+    "pytest",
+    "testflo>=1.4.5",
+    "parameterized",
+]
+
+[project.gui-scripts]
+optview = "pyoptsparse.postprocessing.OptView:main"
+optview_dash = "pyoptsparse.postprocessing.OptView_dash:main"
+
 [build-system]
-requires = ["setuptools>=42", "meson>=0.60.0", "ninja", "numpy>=2.0"]
-build-backend = "setuptools.build_meta"
+requires = ["meson-python", "numpy>=1.25", "swig"]
+build-backend = "mesonpy"

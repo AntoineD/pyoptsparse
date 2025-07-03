@@ -9,7 +9,7 @@ python_sources = [
 
 py3_target.install_sources(
   python_sources,
-  pure: true,
+  pure: false,
   subdir: 'pyoptsparse/postprocessing'
 )
 
@@ -22,6 +22,6 @@ asset_sources = [
 
 py3_target.install_sources(
   asset_sources,
-  pure: true,
+  pure: false,
   subdir: 'pyoptsparse/postprocessing/assets'
 )

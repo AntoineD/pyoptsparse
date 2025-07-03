@@ -25,9 +25,6 @@ run_command(py3_command,
   check: true
 )
 
-inc_np = include_directories(incdir_numpy)
-
-
 # TODO: pyoptsparse supports numpy>=1.16 but numpy.f2py.get_include() wasnt added until later, raise numpy version?
 #incdir_f2py = run_command(py3_target,
 #  [
@@ -39,31 +36,27 @@ inc_np = include_directories(incdir_numpy)
 incdir_f2py = incdir_numpy / '..' / '..' / 'f2py' / 'src'
 inc_f2py = include_directories(incdir_f2py)
 
+python_sources = [
+   '__init__.py',
+   'pyOpt_MPI.py',
+   'pyOpt_constraint.py',
+   'pyOpt_error.py',
+   'pyOpt_gradient.py',
+   'pyOpt_history.py',
+   'pyOpt_objective.py',
+   'pyOpt_optimization.py',
+   'pyOpt_optimizer.py',
+   'pyOpt_solution.py',
+   'pyOpt_utils.py',
+   'pyOpt_variable.py',
+   'pyOpt_types.py',
+]
 
-# TODO: this is kept in here so that when meson becomes pep517-compliant
-# we can uncomment these to have meson install the source files
-
-#python_sources = [
-#    '__init__.py',
-#    'pyOpt_MPI.py',
-#    'pyOpt_constraint.py',
-#    'pyOpt_error.py',
-#    'pyOpt_gradient.py',
-#    'pyOpt_history.py',
-#    'pyOpt_objective.py',
-#    'pyOpt_optimization.py',
-#    'pyOpt_optimizer.py',
-#    'pyOpt_solution.py',
-#    'pyOpt_utils.py',
-#    'pyOpt_variable.py',
-#    'types.py'
-#]
-
-#py3_target.install_sources(
-#  python_sources,
-#  pure: true,
-#  subdir: 'pyoptsparse'
-#)
+py3_target.install_sources(
+ python_sources,
+ pure: false,
+ subdir: 'pyoptsparse'
+)
 
 subdir('pySNOPT')
 subdir('pyIPOPT')
@@ -72,9 +65,9 @@ subdir('pyCONMIN')
 subdir('pyNLPQLP')
 subdir('pyNSGA2')
 subdir('pyPSQP')
-#subdir('pyALPSO')
-#subdir('pyParOpt')
-#subdir('postprocessing')
+subdir('pyALPSO')
+subdir('pyParOpt')
+subdir('postprocessing')
 
 # test imports
 # envdata = environment()

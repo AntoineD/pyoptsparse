@@ -8,6 +8,6 @@ python_sources = [
 
 py3_target.install_sources(
   python_sources,
-  pure: true,
+  pure: false,
   subdir: 'pyoptsparse/pyALPSO'
 )

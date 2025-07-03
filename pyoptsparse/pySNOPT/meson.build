@@ -22,22 +22,22 @@ if HAS_SNOPT
     snopt_source,
     fortranobject_c,
     snopt_source_files,
-    include_directories: [inc_np, inc_f2py],
-    dependencies : py3_dep,
+    dependencies: numpy,
+    include_directories: inc_f2py,
     subdir: 'pyoptsparse/pySNOPT',
-    install : false,
+    install: true,
     fortran_args: '-ffixed-line-length-80'
   )
 endif
 
-#python_sources = [
-#    '__init__.py',
-#    'pySNOPT.py',
-#    'LICENSE'
-#]
+python_sources = [
+  '__init__.py',
+  'pySNOPT.py',
+  'LICENSE'
+]
 
-#py3_target.install_sources(
-#  python_sources,
-#  pure: false,
-#  subdir: 'pyoptsparse/pySNOPT'
-#)
+py3_target.install_sources(
+  python_sources,
+  pure: false,
+  subdir: 'pyoptsparse/pySNOPT'
+)

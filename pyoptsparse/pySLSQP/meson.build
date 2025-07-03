@@ -25,19 +25,20 @@ py3_target.extension_module('slsqp',
                 'source/slsqpb.f',
                 slsqp_source,
                 fortranobject_c,
-                include_directories: [inc_np, inc_f2py],
-                dependencies : py3_dep,
+                dependencies: numpy,
+                include_directories: inc_f2py,
                 subdir: 'pyoptsparse/pySLSQP',
-                install : false)
+                install: true,
+                )
 
-#python_sources = [
-#    '__init__.py',
-#    'pySLSQP.py',
-#    'LICENSE'
-#]
+python_sources = [
+   '__init__.py',
+   'pySLSQP.py',
+   'LICENSE'
+]
 
-#py3_target.install_sources(
-#  python_sources,
-#  pure: false,
-#  subdir: 'pyoptsparse/pySLSQP'
-#)
+py3_target.install_sources(
+   python_sources,
+   pure: false,
+   subdir: 'pyoptsparse/pySLSQP'
+)

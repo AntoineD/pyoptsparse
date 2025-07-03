@@ -28,22 +28,22 @@ if swig.found()
                     'source/tourselect.c',
                     nsga2_source,
                     include_directories: 'source',
-                    dependencies : py3_dep,
                     subdir: 'pyoptsparse/pyNSGA2',
                     link_language: 'c',
-                    install : false)
+                    install: true,
+                    )
 else
     message('SWIG was not found, therefore NSGA2 will not be built.')
 endif
 
-#python_sources = [
-#    '__init__.py',
-#    'pyNSGA2.py',
-#    'LICENSE'
-#]
-#
-#py3_target.install_sources(
-#  python_sources,
-#  pure: false,
-#  subdir: 'pyoptsparse/pyNSGA2'
-#)
+python_sources = [
+    '__init__.py',
+    'pyNSGA2.py',
+    'LICENSE'
+]
+
+py3_target.install_sources(
+    python_sources,
+    pure: false,
+    subdir: 'pyoptsparse/pyNSGA2'
+)
